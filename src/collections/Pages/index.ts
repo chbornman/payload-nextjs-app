@@ -63,6 +63,44 @@ export const Pages: CollectionConfig<'pages'> = {
       type: 'text',
       required: true,
     },
+    // Custom fields added to demonstrate schema changes
+    {
+      name: 'subtitle',
+      type: 'text',
+      label: 'Subtitle',
+      admin: {
+        description: 'Optional subtitle for the page',
+      },
+    },
+    {
+      name: 'featuredImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Featured Image',
+      admin: {
+        description: 'Main image for the page',
+      },
+    },
+    {
+      name: 'excerpt',
+      type: 'textarea',
+      label: 'Excerpt',
+      admin: {
+        description: 'Short description of the page',
+      },
+    },
+    {
+      name: 'tags',
+      type: 'array',
+      label: 'Tags',
+      fields: [
+        {
+          name: 'tag',
+          type: 'text',
+          required: true,
+        },
+      ],
+    },
     {
       type: 'tabs',
       tabs: [

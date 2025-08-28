@@ -12,6 +12,7 @@ import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { Media } from '@/components/Media'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -63,7 +64,7 @@ export default async function Page({ params: paramsPromise }: Args) {
     return <PayloadRedirects url={url} />
   }
 
-  const { hero, layout } = page
+  const { hero, layout, subtitle, featuredImage, excerpt, tags } = page
 
   return (
     <article className="pt-16 pb-24">
@@ -72,6 +73,42 @@ export default async function Page({ params: paramsPromise }: Args) {
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
+
+      {/* Display new fields if they exist */}
+      {(subtitle || excerpt || featuredImage) && (
+        <div className="container mx-auto px-4 mb-8">
+          {subtitle && (
+            <h2 className="text-2xl font-semibold text-gray-700 mb-4">{subtitle}</h2>
+          )}
+          
+          {featuredImage && typeof featuredImage === 'object' && (
+            <div className="mb-6 max-w-4xl mx-auto">
+              <Media 
+                resource={featuredImage} 
+                imgClassName="w-full rounded-lg shadow-lg"
+                priority
+              />
+            </div>
+          )}
+          
+          {excerpt && (
+            <p className="text-lg text-gray-600 mb-4 max-w-3xl mx-auto">{excerpt}</p>
+          )}
+          
+          {tags && tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 justify-center mb-6">
+              {tags.map((tagItem, index) => (
+                <span 
+                  key={index} 
+                  className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm"
+                >
+                  {tagItem.tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       <RenderHero {...hero} />
       <RenderBlocks blocks={layout} />
